@@ -41,7 +41,7 @@ jobs:
           libncursesw5-dev libssl-dev libtool lrzsz genisoimage msmtp nano p7zip \
           p7zip-full patch pkgconf python3 python3-pip python3-ply python3-pyelftools \
           qemu-utils rsync scons jshon subversion swig texinfo u-boot-tools unzip \
-          upx-ucl micro zlib1g-dev zstd dwarves
+          upx-ucl micro zlib1g-dev zstd dwarves clang llvm
         sudo -E apt-get -qq autoremove --purge
         sudo -E apt-get -qq clean
         sudo timedatectl set-timezone "$TZ"
