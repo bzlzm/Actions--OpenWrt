@@ -21,4 +21,3 @@
 
 # 强制 OpenWrt 编译时借用宿主机（GitHub）已有的 node 和 python3，不进行本地二次编译
 # 设置 LuCI 默认语言为简体中文
-sed -i "s/option lang 'auto'/option lang 'zh_cn'/" feeds/luci/modules/luci-base/root/etc/config/luci
