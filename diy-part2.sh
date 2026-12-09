@@ -20,5 +20,3 @@
 #sed -i 's/OpenWrt/P3TERX-Router/g' package/base-files/files/bin/config_generate
 
 # 强制 OpenWrt 编译时借用宿主机（GitHub）已有的 node 和 python3，不进行本地二次编译
-sed -i 's/option lang .*/option lang zh_cn/' package/base-files/files/etc/config/luci 2>/dev/null || \
-sed -i 's/luci.main.lang=.*/luci.main.lang=zh_cn/' package/base-files/files/etc/config/luci
