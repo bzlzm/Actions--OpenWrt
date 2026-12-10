@@ -9,7 +9,7 @@ permissions:
   actions: write
 
 env:
-  REPO_URL: https://github.com/bzlzm/openwrt
+  REPO_URL: https://github.com/bzlzm/immortalwrt
   REPO_BRANCH: openwrt-25.12
   FEEDS_CONF: feeds.conf.default
   CONFIG_FILE: .config
