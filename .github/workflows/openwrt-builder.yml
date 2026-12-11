@@ -49,10 +49,22 @@ jobs:
     - name: Clone source code
       run: |
         df -hT $PWD
+        # 1. 直接克隆你自己的仓库分支
         git clone --depth=1 $REPO_URL -b $REPO_BRANCH openwrt
-        if [ ! -f "openwrt/scripts/feeds" ]; then
-          echo "❌ 严重错误: 源码克隆不完整或失败，未找到 scripts/feeds 脚本！"
-          ls -la openwrt/
+        cd openwrt
+        
+        # 2. 获取官方仓库的特定 commit (v25.12.2 对应的 4fc16f2)
+        # 这里的 origin 指向你的仓库，我们先临时把官方仓库加进来
+        git remote add immortalwrt https://github.com/immortalwrt/immortalwrt.git
+        git fetch immortalwrt 4fc16f2 --depth=1
+        
+        # 3. 强制将代码切换到官方的这个提交点
+        git checkout 4fc16f2
+        
+        # 4. 检查源码完整性
+        if [ ! -f "scripts/feeds" ]; then
+          echo "❌ 严重错误: 源码克隆不完整或失败"
+          ls -la
           exit 1
         fi
 
